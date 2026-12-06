@@ -9,6 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Jost:wght@400;500&family=Caveat:wght@500&display=swap">
+<script>
+/* ======== Fermeture du site ========
+   FERMETURE_LE : date/heure (UTC) à partir de laquelle le site n'est plus accessible ; "" = jamais.
+   SITE_FERME   : true pour fermer immédiatement, quelle que soit la date.
+   Pour rouvrir : FERMETURE_LE = "" et SITE_FERME = false, puis pousser sur GitHub. */
+(function () {
+  if (document.documentElement.classList.contains('site-ferme')) return;
+  var FERMETURE_LE = "2026-12-07T23:59:00Z";
+  var SITE_FERME = false;
+  if (SITE_FERME || (FERMETURE_LE && Date.now() >= Date.parse(FERMETURE_LE))) document.documentElement.classList.add('site-ferme');
+})();
+</script>
 <style>
 /* ------------------------------------------------------------------
    Lowell & Stephanie — invitation de mariage (version « photomaton »)
@@ -475,9 +487,29 @@ html:has(.lb[open]){overflow:hidden}
   .press::after{display:none}
   .ink,.ink.rv{-webkit-mask:none;mask:none}
 }
+
+/* Site fermé : seule la carte de fermeture est affichée */
+.ferme{display:none}
+.site-ferme body{overflow:hidden}
+.site-ferme body::before{display:none}
+.site-ferme body > *:not(.ferme){display:none !important}
+.site-ferme .ferme{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:40px max(18px, env(safe-area-inset-right,0px)) 40px max(18px, env(safe-area-inset-left,0px));text-align:center;
+  background:radial-gradient(120% 80% at 50% 0%, #283462, #1b2340 60%, #0e1328 100%);color:#f3eadb}
+.ferme__caps{font-family:'Jost','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#c9a66b}
+.ferme__names{font-family:'Imperial Script','Pinyon Script','Snell Roundhand',cursive;font-size:clamp(54px,12vw,96px);line-height:1;margin:6px 0 10px}
+.ferme__rule{width:min(60%,220px);height:1px;background:linear-gradient(90deg,transparent,#9a7a45,transparent);margin:6px 0 14px}
+.ferme__txt{font-family:'Bodoni Moda','Cormorant Garamond',Georgia,serif;font-size:clamp(18px,4.5vw,22px);line-height:1.6;max-width:30em;color:rgba(243,234,219,.86)}
+.ferme__txt b{font-weight:500;color:#f3eadb}
 </style>
 </head>
 <body class="locked">
+<div class="ferme" role="main" aria-label="Site fermé">
+  <p class="ferme__caps">Invitation de mariage · 12 décembre 2026</p>
+  <p class="ferme__names">Lowell &amp; Stephanie</p>
+  <div class="ferme__rule" aria-hidden="true"></div>
+  <p class="ferme__txt">Le site est désormais fermé.<br>Merci pour vos réponses, nous avons hâte de vous retrouver le <b>samedi 12 décembre</b>.</p>
+</div>
 
 <!-- ============ Dessins partagés ============ -->
 <div class="sbar" aria-hidden="true"></div>
@@ -1152,6 +1184,7 @@ const GALERIE_DEMO    = [
 /* ===================================================== */
 
 (function () {
+  if (document.documentElement.classList.contains('site-ferme')) return;
   const $ = id => document.getElementById(id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const intro = $('intro'), page = $('page'), openBtn = $('openBtn'), collage = $('collage');
