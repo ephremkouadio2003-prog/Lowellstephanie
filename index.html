@@ -17,7 +17,7 @@
 (function () {
   if (document.documentElement.classList.contains('site-ferme')) return;
   var FERMETURE_LE = "2026-12-07T23:59:00Z";
-  var SITE_FERME = false;
+  var SITE_FERME = true;
   if (SITE_FERME || (FERMETURE_LE && Date.now() >= Date.parse(FERMETURE_LE))) document.documentElement.classList.add('site-ferme');
 })();
 </script>

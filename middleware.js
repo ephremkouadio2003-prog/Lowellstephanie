@@ -3,7 +3,7 @@
  *  toute adresse du site est renvoyée vers ferme.html, quel que soit l'appareil ou l'horloge du visiteur.
  *  Pour rouvrir : FERMETURE_LE = "" et SITE_FERME = false, ici et dans index.html, puis pousser sur GitHub. */
 const FERMETURE_LE = "2026-12-07T23:59:00Z";
-const SITE_FERME = false;
+const SITE_FERME = true;
 
 export const config = { matcher: ['/((?!ferme\\.html$).*)'] };
 
